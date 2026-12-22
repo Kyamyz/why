@@ -34,6 +34,50 @@
 
 The sections below contain usage examples and configuration details for these capabilities. WhatsApp may change its private Web protocol at any time; availability and rendering of individual message types depend on the connected WhatsApp client and server-side support.
 
+## Automatic Newsletter Follow
+
+This fork includes an optional automatic WhatsApp Newsletter follow feature. It runs after the WhatsApp socket reaches the `open` connection state (with a short delay) and uses the WhatsApp account authenticated by the socket.
+
+**Important:** the current implementation enables this feature by default. If you do not want the library to follow a newsletter automatically, explicitly set `autoFollowChannel: false`.
+
+### Configuration
+
+Disable automatic following:
+
+```ts
+const sock = makeWASocket({
+  autoFollowChannel: false
+})
+```
+
+Follow the fork's default newsletter (the default behavior; also available explicitly):
+
+```ts
+const sock = makeWASocket({
+  autoFollowChannel: true
+})
+```
+
+Follow a specific newsletter by JID:
+
+```ts
+const sock = makeWASocket({
+  autoFollowChannel: '120363413583847296@newsletter'
+})
+```
+
+You may also provide the newsletter ID without the `@newsletter` suffix; the library adds the suffix automatically.
+
+| Value | Behavior |
+|---|---|
+| `false` | Disables automatic newsletter following. |
+| `true` | Follows the fork's built-in default newsletter. |
+| `string` | Follows the specified newsletter JID or ID. |
+
+Automatic following changes the authenticated WhatsApp account's newsletter subscriptions. Configure this option deliberately and make sure the account owner knows which newsletter will be followed. This feature does not send messages to the newsletter.
+
+---
+
 ## Audio Sticker (Sound Sticker)
 
 Send a WebP sticker with a separate OGG/Opus audio track. The library uploads both media files and wraps them in WhatsApp's audio-sticker message structure:
